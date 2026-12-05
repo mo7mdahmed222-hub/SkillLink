@@ -8,7 +8,7 @@ import ClientLayout from './components/layout/ClientLayout';
 
 import FreelancerDashboard from './pages/FreelancerDashboard';
 import FreelancerProfile from './pages/FreelancerProfile';
-import Jobs from './pages/Jobs';
+import Jobs from './pages/jobs';
 import Applications from './pages/Applications';
 import SavedJobs from './pages/SavedJobs';
 import Tokens from './pages/Tokens';
