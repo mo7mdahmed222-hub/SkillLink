@@ -12,7 +12,7 @@ import Jobs from './pages/Jobs';
 import Applications from './pages/Applications';
 import SavedJobs from './pages/SavedJobs';
 import Tokens from './pages/Tokens';
-import Messages from './pages/Messages';
+import Messages from './pages/messages';
 import AIAssistant from './pages/AIAssistant';
 import Settings from './pages/Settings';
 import ClientDashboard from './pages/ClientDashboard';
