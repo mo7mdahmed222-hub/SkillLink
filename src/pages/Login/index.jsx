@@ -1,16 +1,17 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Eye,
   EyeOff,
   ArrowRight,
   Coins,
-  Sparkles,
   Star,
   Zap
 } from 'lucide-react';
 import './index.css';
 
 export default function Login() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [email, setEmail] = useState('');
@@ -18,14 +19,24 @@ export default function Login() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    alert('Login interface is ready. Backend connection will be added later.');
+
+    if (!email.trim() || !password.trim()) {
+      alert('Please enter your email and password.');
+      return;
+    }
+
+    const storage = rememberMe ? localStorage : sessionStorage;
+
+    storage.setItem('skilllinkLoggedIn', 'true');
+    storage.setItem('skilllinkUserEmail', email);
+
+    navigate('/dashboard');
   }
 
   return (
     <div className="login-page">
       <header className="login-navbar">
         <a href="/" className="login-brand">SkillLink</a>
-
         <nav>
           <a href="/login" className="nav-active">Log in</a>
           <a href="/signup">Sign up</a>
@@ -74,12 +85,10 @@ export default function Login() {
                 <strong>12K+</strong>
                 <span>Freelancers</span>
               </div>
-
               <div className="intro-stat">
                 <strong>3.2K</strong>
                 <span>Open jobs</span>
               </div>
-
               <div className="intro-stat">
                 <strong>4.9★</strong>
                 <span>Avg. rating</span>
@@ -102,7 +111,6 @@ export default function Login() {
                 <span className="google-symbol">G</span>
                 Google
               </button>
-
               <button type="button" onClick={() => alert('LinkedIn login will be connected later.')}>
                 <span className="linkedin-symbol">in</span>
                 LinkedIn
@@ -136,7 +144,6 @@ export default function Login() {
                   onChange={(event) => setPassword(event.target.value)}
                   required
                 />
-
                 <button
                   type="button"
                   className="password-toggle"
@@ -156,7 +163,6 @@ export default function Login() {
                   />
                   <span>Remember me</span>
                 </label>
-
                 <a href="/forgot-password">Forgot password?</a>
               </div>
 
